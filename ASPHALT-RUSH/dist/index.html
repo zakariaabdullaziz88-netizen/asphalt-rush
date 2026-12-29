@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="./playgama-bridge.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060f" />
+  <meta name="description" content="Asphalt Rush — a neon wet-asphalt arcade racer. Endless traffic and 8-car circuit races." />
+  <title>Asphalt Rush — Neon Highway Racer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a18'/%3E%3Cpath d='M14 46 L28 16 H38 L24 46 Z' fill='%2322d3ee'/%3E%3Cpath d='M30 46 L44 16 H54 L40 46 Z' fill='%23ffb703'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-DvsO7TkJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BRp-nakq.css">
+</head>
+<body data-state="loading">
+  <div id="app"></div>
+
+  <div id="ui">
+    <header id="topbar">
+      <div class="brand" aria-hidden="true">ASPHALT <b>RUSH</b></div>
+      <div class="chips">
+        <span class="chip" id="chipQuality" title="Graphics preset">AUTO · MED</span>
+        <span class="chip" id="chipFps" title="Frames per second">-- FPS</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnMute" title="Mute (M)" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn" id="btnFullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen">⛶</button>
+        <button class="icon-btn" id="btnQuality" title="Cycle graphics preset (G)" aria-label="Cycle graphics quality">⚙</button>
+        <button class="icon-btn" id="btnPause" title="Pause (Esc)" aria-label="Pause game">❚❚</button>
+      </div>
+    </header>
+
+    <section id="hud" class="hidden">
+      <div id="hudLeft">
+        <div id="raceInfo" class="panel hidden">
+          <div class="ri-pos"><span class="lbl">POS</span><b id="riPos">8</b><span class="of">/ <span id="riTotal">8</span></span></div>
+          <div class="ri-grid">
+            <div><span class="lbl">LAP</span><b id="riLap">1/3</b></div>
+            <div><span class="lbl">TIME</span><b id="riTime">0:00.00</b></div>
+            <div><span class="lbl">LAST LAP</span><b id="riLast">-:--.--</b></div>
+            <div><span class="lbl">BEST LAP</span><b id="riBest">-:--.--</b></div>
+          </div>
+          <div class="ri-mp" id="riMp"></div>
+        </div>
+
+        <div id="endlessInfo" class="panel hidden">
+          <div class="lbl">SCORE</div>
+          <div class="big-num" id="enScore">0</div>
+          <div class="ei-row"><span class="lbl">DISTANCE</span><b id="enDist">0 m</b></div>
+          <div class="ei-row"><span class="lbl">TAKEDOWNS</span><b id="enTd">0</b></div>
+          <div class="ei-row"><span class="lbl">NEAR MISSES</span><b id="enNm">0</b></div>
+        </div>
+      </div>
+
+      <aside id="standings" class="panel hidden">
+        <div class="panel-title">STANDINGS</div>
+        <ol id="standingsList"></ol>
+      </aside>
+
+      <div id="banner" data-kind="info">
+        <div id="bannerText"></div>
+        <div id="bannerSub"></div>
+      </div>
+
+      <div id="combo" class="hidden">
+        <span id="comboLabel">COMBO</span>
+        <b id="comboMult">×2</b>
+        <div id="comboBar"><i id="comboBarFill"></i></div>
+      </div>
+
+      <div id="minimapWrap">
+        <canvas id="minimap" width="132" height="180"></canvas>
+        <span class="mm-label">RADAR</span>
+      </div>
+
+      <div id="speedo">
+        <svg viewBox="0 0 200 130" class="speedo-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="spdGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="58%" stop-color="#ffb703" />
+              <stop offset="100%" stop-color="#ff3b5c" />
+            </linearGradient>
+          </defs>
+          <path class="arc-bg" d="M 22 104 A 78 78 0 0 1 178 104" />
+          <path class="arc-fill" id="speedArc" d="M 22 104 A 78 78 0 0 1 178 104" stroke="url(#spdGrad)" />
+        </svg>
+        <div id="speedReadout">
+          <span id="speedVal">0</span>
+          <span id="speedUnit">KM/H</span>
+        </div>
+        <div id="gearBox"><span class="lbl">GEAR</span><b id="gearVal">N</b></div>
+        <div id="nitroWrap">
+          <div id="nitroBar"><i id="nitroFill"></i></div>
+          <span class="lbl" id="nitroLbl">NITRO</span>
+        </div>
+      </div>
+
+      <div id="touch">
+        <div class="tpad left-pad">
+          <button class="tbtn steer" id="left" tabindex="-1" aria-label="Steer left">◀</button>
+          <button class="tbtn steer" id="right" tabindex="-1" aria-label="Steer right">▶</button>
+        </div>
+        <div class="tpad right-pad">
+          <button class="tbtn mini" id="drift" tabindex="-1" aria-label="Drift">DRIFT</button>
+          <button class="tbtn mini nitro-btn" id="nitro" tabindex="-1" aria-label="Nitro">NITRO</button>
+          <button class="tbtn brake-btn" id="brake" tabindex="-1" aria-label="Brake or reverse">BRK</button>
+          <button class="tbtn gas-btn" id="gas" tabindex="-1" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================ GARAGE / MENU ============================ -->
+  <section id="menu" class="overlay hidden" aria-label="Garage menu">
+    <div class="menu-grid">
+      <div class="menu-left">
+        <div class="logo">ASPHALT<br /><span>RUSH</span></div>
+        <p class="tagline">Dusk. Wet asphalt. Neon chaos.</p>
+
+        <div class="mode-buttons">
+          <button class="mode-btn endless" id="btnEndless">
+            <span class="mb-title">ENDLESS TRAFFIC</span>
+            <span class="mb-sub">Chain near-misses · drift-bank nitro · takedowns</span>
+          </button>
+          <button class="mode-btn race" id="btnRace">
+            <span class="mb-title">CIRCUIT RACE</span>
+            <span class="mb-sub">3 laps · 7 AI rivals · boost pads · 8-car grid</span>
+          </button>
+        </div>
+
+        <div class="map-section">
+          <span class="lbl">SELECT MAP</span>
+          <div class="map-list" id="mapList"></div>
+        </div>
+
+        <div class="audio-row menu-audio">
+          <span class="lbl">AUDIO</span>
+          <label class="vol"><span>MUSIC</span><input type="range" id="musicVolMenu" min="0" max="100" step="1" value="55" aria-label="Music volume" /></label>
+          <label class="vol"><span>SFX</span><input type="range" id="sfxVolMenu" min="0" max="100" step="1" value="85" aria-label="SFX volume" /></label>
+        </div>
+
+        <div class="records" id="records"></div>
+
+        <div class="controls-hint">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive</span>
+          <span><kbd>Shift</kbd> nitro</span>
+          <span><kbd>Q</kbd> drift</span>
+          <span><kbd>Space</kbd> brake</span>
+          <span><kbd>Esc</kbd> pause</span>
+        </div>
+        <div class="platform-note" id="platformNote"></div>
+      </div>
+
+      <div class="menu-right garage panel">
+        <div class="garage-head">
+          <div class="credits-box"><span class="lbl">CREDITS</span><b id="credits">2,500 CR</b></div>
+          <div class="garage-car-name"><b id="carName">Compact Tuner</b><span class="klass" id="carClass">COMPACT</span></div>
+        </div>
+
+        <div class="car-list" id="carList"></div>
+
+        <div class="car-detail">
+          <p id="carTagline"></p>
+          <div class="stats" id="carStats"></div>
+          <div class="upgrades" id="carUpgrades"></div>
+          <div class="car-actions">
+            <button class="cta" id="btnCarAction">SELECTED</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ PAUSE ================================ -->
+  <section id="pause" class="overlay hidden" aria-label="Paused">
+    <div class="modal panel">
+      <div class="modal-kicker">RACE PAUSED</div>
+      <h2>PAUSED</h2>
+      <div class="pause-actions">
+        <button class="cta" id="btnResume">RESUME</button>
+        <button class="cta ghost" id="btnRestart">RESTART</button>
+        <button class="cta ghost" id="btnQuit">QUIT TO GARAGE</button>
+      </div>
+      <div class="quality-row">
+        <span class="lbl">GRAPHICS</span>
+        <div class="seg" id="qualitySeg">
+          <button data-q="low">LOW</button>
+          <button data-q="medium">MED</button>
+          <button data-q="high">HIGH</button>
+          <button data-q="auto">AUTO</button>
+        </div>
+      </div>
+      <div class="audio-row">
+        <span class="lbl">AUDIO</span>
+        <label class="vol"><span>MUSIC</span><input type="range" id="musicVol" min="0" max="100" step="1" value="55" aria-label="Music volume" /></label>
+        <label class="vol"><span>SFX</span><input type="range" id="sfxVol" min="0" max="100" step="1" value="85" aria-label="SFX volume" /></label>
+      </div>
+      <div class="hint">Esc resumes · settings save automatically · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen</div>
+    </div>
+  </section>
+
+  <!-- =============================== RESULTS =============================== -->
+  <section id="results" class="overlay hidden" aria-label="Run results">
+    <div class="modal panel results-modal">
+      <div class="modal-kicker" id="resKicker">RUN COMPLETE</div>
+      <h2 id="resTitle">WRECKED</h2>
+      <div class="res-sub" id="resSub"></div>
+      <div class="res-stats" id="resStats"></div>
+      <div class="res-standings" id="resStandings"></div>
+      <div class="reward-box">
+        <div class="reward-line"><span class="lbl">CREDITS EARNED</span><b id="resReward">+0 CR</b></div>
+        <div class="reward-line bonus hidden" id="resBonusRow"><span class="lbl">REWARDED AD BONUS</span><b id="resBonus">+0 CR</b></div>
+        <button class="cta ad-btn hidden" id="btnRewardAd">▶ WATCH AD · 2× CREDITS</button>
+      </div>
+      <div class="pause-actions">
+        <button class="cta" id="btnRetry">RETRY</button>
+        <button class="cta ghost" id="btnToGarage">GARAGE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== CONTEXT LOST ============================= -->
+  <section id="context" class="overlay hidden" aria-label="Graphics context lost">
+    <div class="modal panel">
+      <div class="modal-kicker">WEBGL</div>
+      <h2>RESTORING GRAPHICS…</h2>
+      <p class="hint">The browser reclaimed the GPU context. Asphalt Rush rebuilds its pipeline and resumes automatically.</p>
+    </div>
+  </section>
+
+  <!-- =============================== LOADING =============================== -->
+  <section id="loading" class="overlay" aria-label="Loading">
+    <div class="loading-box">
+      <div class="spinner" id="loadingSpinner"></div>
+      <div class="loading-logo">ASPHALT <span>RUSH</span></div>
+      <p id="loadingText">BOOTING NEON HIGHWAY…</p>
+      <button class="cta hidden" id="btnReload" type="button">RELOAD</button>
+    </div>
+  </section>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- ============================ PURCHASE CONFIRM ============================ -->
+  <section id="purchaseConfirm" class="overlay hidden" aria-label="Purchase confirmation">
+    <div class="modal panel">
+      <div class="modal-kicker">PURCHASE VEHICLE</div>
+      <h2 id="pcTitle">Unlock Car?</h2>
+      <div id="pcCarInfo">
+        <div id="pcCarName"></div>
+        <div id="pcCarPrice"></div>
+        <div id="pcCarCredits"></div>
+      </div>
+      <div class="pause-actions">
+        <button class="cta ghost" id="pcBtnCancel">CANCEL</button>
+        <button class="cta" id="pcBtnConfirm">PURCHASE</button>
+      </div>
+      <div id="pcError" style="color: #ff3b5c; font-size: 11px; margin-top: 10px; display: none;"></div>
+    </div>
+  </section>
+
+  <!-- ============================ SHOWROOM ============================ -->
+  <section id="showroom" class="overlay hidden" aria-label="Car showroom">
+    <div class="showroom-container" id="showroomContainer"></div>
+    <div class="showroom-header">
+      <button class="showroom-btn close" id="btnShowroomClose" aria-label="Close showroom">✕</button>
+      <div class="showroom-car-info">
+        <h3 id="showroomCarName">Compact Tuner</h3>
+        <p id="showroomCarManufacturer">ASPHALT RUSH · COMPACT</p>
+      </div>
+      <div class="showroom-controls">
+        <button class="showroom-btn" id="btnShowroomRotate" aria-label="Toggle auto-rotate">↻</button>
+        <button class="showroom-btn" id="btnShowroomFront" aria-label="Front view">◀</button>
+        <button class="showroom-btn" id="btnShowroomRear" aria-label="Rear view">▶</button>
+      </div>
+    </div>
+    <div class="showroom-footer">
+      <div class="showroom-hint">Drag to rotate · Scroll to zoom</div>
+      <div id="showroomCarStatus">Select to race</div>
+    </div>
+  </section>
+
+</body>
+</html>

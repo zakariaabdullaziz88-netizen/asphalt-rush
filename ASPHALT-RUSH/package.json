@@ -1,0 +1,23 @@
+{
+  "name": "asphalt-rush-playgama",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "verify": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@playgama/bridge": "^2.5.3",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "results": {
+    "city": {
+      "map": {
+        "id": "city",
+        "name": "Night City",
+        "environment": "city",
+        "L": 1765.6,
+        "ctrl": 14,
+        "elevRange": 4.1,
+        "minRadius": 41,
+        "slopeMaxPct": 1.8,
+        "bankMaxDeg": 4.3,
+        "tunnelFrac": 0.155,
+        "boosts": 3,
+        "laps": 3,
+        "cityMapId": "city",
+        "chunks": 9,
+        "reflection": true,
+        "fogHex": 660006,
+        "roadWet": 0.9
+      },
+      "endless": {
+        "state": "playing",
+        "alive": true,
+        "distance": 236.7,
+        "trackDist": 236.7,
+        "speed": 56.4,
+        "maxSpeed": 61,
+        "trackS": 244.7,
+        "trackU": -0.82,
+        "maxAbsU": 3.51,
+        "y": 1.36,
+        "yRange": [
+          0.01,
+          1.36
+        ],
+        "surfY": 1.37,
+        "surface": null,
+        "traffic": 9,
+        "radar": 9,
+        "score": 967,
+        "driftSteps": 0,
+        "boostSteps": 226,
+        "nan": 0,
+        "slowSteps": 10,
+        "maxAir": 0,
+        "particlesActive": 69,
+        "audio": {
+          "state": "running",
+          "musicStep": 59,
+          "musicVol": 0.55,
+          "sfxVol": 0.85
+        },
+        "fps": 28.3,
+        "fpsMaxGap": 646,
+        "events": {
+          "gear": 1,
+          "nitro": 28,
+          "shift": 5
+        },
+        "quality": "low",
+        "auto": true
+      },
+      "wall": {
+        "wallEvents": 4,
+        "maxAbsU": 11.39,
+        "trackU": -11.37,
+        "speed": 25.4,
+        "nan": 0,
+        "state": "playing",
+        "alive": true,
+        "particles": 70
+      },
+      "driftNitro": {
+        "driftSteps": 85,
+        "driftChargePeak": 0,
+        "boostSteps": 89,
+        "nitro": 1.07,
+        "nitroCap": 1.3,
+        "speed": 46.1,
+        "events": {
+          "shift": 4,
+          "driftBank": 2,
+          "nitro": 7
+        },
+        "nan": 0,
+        "driftBankEv": 2,
+        "nitroEv": 7,
+        "particles": 76,
+        "mid": {
+          "driftSteps": 85,
+          "drifting": false,
+          "driftCharge": 0,
+          "speed": 25.82355906142584,
+          "events": [
+            "shift",
+            "driftBank",
+            "driftBank"
+          ]
+        },
+        "bankEv": 2
+      },
+      "pause1": {
+        "visible": true,
+        "paused": true,
+        "reason": [
+          "user"
+        ],
+        "trackS": 667.1541476767084,
+        "speed": 32.75187779636257,
+        "musicSlider": 55,
+        "sfxSlider": 85,
+        "menuMusic": 55,
+        "menuSfx": 85,
+        "audioCtx": "suspended"
+      },
+      "vol": {
+        "setM": 0.3,
+        "setS": 0.4,
+        "busM": 0.3,
+        "busS": 0.4,
+        "gainM": 0.2750000059604645,
+        "gainS": 0.8500000238418579,
+        "menuM": 30,
+        "menuS": 40,
+        "pauseM": 30
+      },
+      "restart": {
+        "state": "playing",
+        "mode": "endless",
+        "paused": false,
+        "trackDist": 1.3,
+        "trackS": 9.3,
+        "pauseHidden": true,
+        "speed": 4.3
+      },
+      "crash": {
+        "state": "results",
+        "resultsVisible": true,
+        "hasResult": true,
+        "mode": "endless",
+        "score": 5690,
+        "distance": 1278,
+        "reward": 503,
+        "takedowns": 5,
+        "nearMisses": 6,
+        "title": "WRECKED",
+        "rewardText": "+503 CR",
+        "credits": 500503
+      },
+      "raceLive": {
+        "state": "playing",
+        "started": true,
+        "raceTime": 5.2,
+        "speed": 61.7,
+        "trackDist": 188.3,
+        "maxAbsU": 2.34,
+        "nan": 0,
+        "lap": 1,
+        "position": 1,
+        "rivalDists": [
+          95,
+          94,
+          102,
+          107,
+          114,
+          125,
+          131
+        ],
+        "rivalU": [
+          -1.8,
+          3.2,
+          -4.6,
+          6.2,
+          -1.5,
+          3.5,
+          -5
+        ],
+        "rivalsStarted": 7,
+        "radar": 7,
+        "rivalsMeshes": 7,
+        "particles": 128,
+        "events": {
+          "gear": 1,
+          "nitro": 19,
+          "shift": 5
+        }
+      },
+      "raceFull": {
+        "state": "results",
+        "steps": 7337,
+        "simSeconds": 122.3,
+        "wallMs": 7683,
+        "result": {
+          "mode": "race",
+          "position": 1,
+          "time": 127.37,
+          "laps": [
+            43.68,
+            41.88,
+            41.8
+          ],
+          "bestLap": 41.799999999997624,
+          "reward": 4000,
+          "totalRacers": 8,
+          "sub": "FINISHED P1 · 2:07.37",
+          "title": "VICTORY"
+        },
+        "rivals": [
+          {
+            "name": "VIPER · Street Muscle",
+            "finished": false,
+            "dist": 4173,
+            "time": null,
+            "nan": false
+          },
+          {
+            "name": "BLAZE · Compact Tuner",
+            "finished": false,
+            "dist": 4229,
+            "time": null,
+            "nan": false
+          },
+          {
+            "name": "GHOST · Compact Tuner",
+            "finished": false,
+            "dist": 3837,
+            "time": null,
+            "nan": false
+          },
+          {
+            "name": "NOVA · Compact Tuner",
+            "finished": false,
+            "dist": 3127,
+            "time": null,
+            "nan": false
+          },
+          {
+            "name": "RIPTIDE · Compact Tuner",
+            "finished": false,
+            "dist": 4168,
+            "time": null,
+            "nan": false
+          },
+          {
+            "name": "TITAN · Compact Tuner",
+            "finished": false,
+            "dist": 4156,
+            "time": null,
+            "nan": false
+          },
+          {
+            "name": "ECHO · Compact Tuner",
+            "finished": false,
+            "dist": 3251,
+            "time": null,
+            "nan": false
+          }
+        ],
+        "botStats": {
+          "steps": 7337,
+          "maxAbsU": 11.37,
+          "maxSpeed": 63.9,
+          "minY": -1.29,
+          "maxY": 3.09,
+          "driftSteps": 0,
+          "boostSteps": 1557,
+          "driftBank": 0,
+          "offroad": 85,
+          "maxAir": 0,
+          "nan": 0,
+          "slowSteps": 0
+        },
+        "resultsVisible": true,
+        "credits": 504503,
+        "playerTrackS": 69.3
+      },
+      "errors": []
+    }
+  },
+  "failures": []
+}
